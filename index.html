@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walton Properties — Premium Real Estate · Abuja</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #ffffff;
+  --off-white: #f9f8f5;
+  --light-gray: #edebe4;
+  --black: #0a0a0a;
+  --charcoal: #1a1a1a;
+  --gold: #b8922a;
+  --gold-light: #d4a93a;
+  --gold-bright: #e8c060;
+  --gold-dark: #8a6b1a;
+  --muted: #7a7a7a;
+  --ink: #0a0a0a;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--off-white);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CURSOR ─── */
+.cursor {
+  position: fixed; width: 8px; height: 8px;
+  background: var(--gold); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, background 0.3s;
+}
+.cursor-ring {
+  position: fixed; width: 32px; height: 32px;
+  border: 1px solid rgba(184,146,42,0.5); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease, border-color 0.3s;
+}
+.cursor.expanded { width: 6px; height: 6px; }
+.cursor-ring.expanded { width: 48px; height: 48px; border-color: rgba(184,146,42,0.2); }
+.cursor.light { background: #fff; }
+.cursor-ring.light { border-color: rgba(255,255,255,0.5); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 60px;
+  transition: padding 0.5s ease, background 0.5s ease;
+}
+nav.scrolled {
+  padding: 16px 60px;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(184,146,42,0.15);
+}
+nav.dark-nav .nav-links a,
+nav.dark-nav .nav-logo-text,
+nav.dark-nav .nav-logo-sub { color: rgba(255,255,255,0.8); }
+nav.dark-nav .nav-links a::after { background: rgba(255,255,255,0.6); }
+nav.dark-nav .nav-links a:hover { color: #fff; }
+nav.dark-nav .hamburger span { background: #fff; }
+nav.dark-nav .nav-cta { border-color: rgba(255,255,255,0.45) !important; color: rgba(255,255,255,0.85) !important; }
+
+.nav-logo { text-decoration: none; display: flex; flex-direction: column; }
+.nav-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px; font-weight: 400; color: var(--ink);
+  letter-spacing: 0.03em; line-height: 1; transition: color 0.4s;
+}
+.nav-logo-sub {
+  font-size: 8px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); font-weight: 300; margin-top: 3px; transition: color 0.4s;
+}
+nav.dark-nav .nav-logo-sub { color: rgba(212,169,58,0.8); }
+.nav-links { display: flex; gap: 44px; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--charcoal); text-decoration: none;
+  font-size: 10.5px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
+  position: relative; transition: color 0.3s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: var(--gold); transition: width 0.35s ease;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  border: 1px solid var(--gold) !important;
+  padding: 9px 22px; color: var(--gold) !important;
+}
+.nav-cta:hover { background: var(--gold) !important; color: #fff !important; }
+.nav-cta::after { display: none !important; }
+.hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; background: none; border: none; }
+.hamburger span { width: 22px; height: 1px; background: var(--ink); display: block; transition: all 0.3s; }
+
+/* ─── MOBILE MENU ─── */
+.mobile-menu {
+  position: fixed; inset: 0; background: var(--black); z-index: 999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+  transform: translateX(100%); transition: transform 0.55s cubic-bezier(0.76,0,0.24,1);
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu a {
+  font-family: 'Cormorant Garamond', serif; font-size: 42px;
+  color: rgba(255,255,255,0.7); text-decoration: none; letter-spacing: 0.05em; transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--gold-light); }
+.mobile-close {
+  position: absolute; top: 28px; right: 36px;
+  background: none; border: none; color: rgba(255,255,255,0.5);
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+}
+
+/* ─── HERO ─── */
+#hero {
+  position: relative; height: 100vh; min-height: 680px;
+  overflow: hidden; background: var(--black);
+}
+.hero-panels {
+  position: absolute; inset: 0; display: flex; z-index: 2;
+}
+.hero-panel {
+  flex: 1; position: relative; overflow: hidden; cursor: none;
+}
+.hero-panel::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(10,10,10,0.55); transition: background 0.6s ease;
+}
+.hero-panel:hover::after { background: rgba(10,10,10,0.30); }
+.hero-panel-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  transition: transform 0.85s cubic-bezier(0.25,0.46,0.45,0.94);
+  will-change: transform;
+}
+.hero-panel:hover .hero-panel-bg { transform: scale(1.06); }
+.hero-divider {
+  position: absolute; top: 0; bottom: 0; width: 1px;
+  background: rgba(255,255,255,0.1); z-index: 20; pointer-events: none;
+}
+.hero-panel-info {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 10;
+  padding: 44px 36px;
+  background: linear-gradient(transparent, rgba(10,10,10,0.90));
+}
+.panel-prop-tag {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 9px; display: block;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.hero-panel:hover .panel-prop-tag { opacity: 1; transform: translateY(0); }
+.panel-prop-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 300; color: #fff; line-height: 1.15;
+  margin-bottom: 14px; letter-spacing: 0.03em;
+}
+.panel-view-link {
+  display: inline-flex; align-items: center; gap: 20px;
+  color: rgba(255,255,255,0.65); text-decoration: none;
+  font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase;
+  transition: gap 0.4s, color 0.3s;
+}
+.panel-view-link::before {
+  content: ''; display: block; width: 28px; height: 1px;
+  background: rgba(255,255,255,0.4); flex-shrink: 0; transition: width 0.4s, background 0.3s;
+}
+.hero-panel:hover .panel-view-link { color: #fff; gap: 30px; }
+.hero-panel:hover .panel-view-link::before { width: 42px; background: var(--gold-light); }
+
+.hero-center-text {
+  position: absolute; top: 50%; left: 50%; z-index: 25;
+  transform: translate(-50%, -50%);
+  text-align: center; pointer-events: none;
+  opacity: 0; animation: heroIn 1.4s cubic-bezier(0.25,0.46,0.45,0.94) 0.2s forwards;
+}
+@keyframes heroIn {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 18px)); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+.hero-eyebrow {
+  font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 18px;
+}
+.hero-main-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 7vw, 108px); font-weight: 300;
+  color: #fff; line-height: 0.92; letter-spacing: -0.02em; white-space: nowrap;
+}
+.hero-main-title em { font-style: italic; color: var(--gold-bright); }
+.hero-sub-tag {
+  margin-top: 22px; font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+}
+
+.scroll-indicator {
+  position: absolute; bottom: 40px; left: 60px; z-index: 30;
+  display: flex; align-items: center; gap: 16px;
+  color: rgba(255,255,255,0.28); font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  opacity: 0; animation: fadeIn 1s ease 1.4s forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+.scroll-line {
+  width: 44px; height: 1px; background: rgba(255,255,255,0.12); position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: ''; position: absolute; left: -100%; top: 0; bottom: 0;
+  width: 100%; background: var(--gold); animation: lineSlide 2.4s ease 1.4s infinite;
+}
+@keyframes lineSlide { 0%{left:-100%} 100%{left:100%} }
+
+/* ─── COMMONS ─── */
+section { padding: 120px 60px; }
+.section-eyebrow {
+  font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 18px; margin-bottom: 22px;
+}
+.section-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+.section-h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 4.5vw, 68px); font-weight: 300;
+  color: var(--ink); line-height: 1.0; letter-spacing: -0.01em;
+}
+.section-h2 em { font-style: italic; color: var(--gold); }
+
+/* ─── STATEMENT ─── */
+#statement {
+  background: var(--off-white); padding: 100px 60px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  border-bottom: 1px solid rgba(184,146,42,0.12);
+}
+.statement-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 3vw, 46px); font-weight: 300;
+  color: var(--ink); max-width: 860px; line-height: 1.35; letter-spacing: 0.01em;
+}
+.statement-link {
+  margin-top: 48px; display: inline-flex; align-items: center; gap: 22px;
+  color: var(--gold); text-decoration: none;
+  font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase; transition: gap 0.4s;
+}
+.statement-link::before {
+  content: ''; display: block; width: 36px; height: 1px; background: var(--gold); transition: width 0.4s;
+}
+.statement-link:hover { gap: 32px; }
+.statement-link:hover::before { width: 54px; }
+
+/* ─── STATS ─── */
+#stats {
+  background: var(--black); padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.stat-item {
+  padding: 60px 40px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; font-weight: 300; color: var(--gold-light);
+  line-height: 1; display: block; margin-bottom: 10px;
+}
+.stat-label {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ─── ABOUT ─── */
+#about {
+  padding: 0; display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid rgba(184,146,42,0.08);
+}
+.about-text-col {
+  padding: 100px 80px; display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid rgba(184,146,42,0.08);
+}
+.about-body {
+  font-size: 15px; line-height: 1.9; color: var(--muted); font-weight: 300; margin-top: 28px;
+}
+.about-body + .about-body { margin-top: 18px; }
+.about-stats-row {
+  display: flex; gap: 48px; margin-top: 48px; padding-top: 40px;
+  border-top: 1px solid rgba(184,146,42,0.08);
+}
+.about-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px; font-weight: 300; color: var(--ink); display: block; line-height: 1;
+}
+.about-stat-label {
+  font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-top: 6px; display: block;
+}
+.about-link {
+  margin-top: 48px; display: inline-flex; align-items: center; gap: 22px;
+  color: var(--gold); text-decoration: none;
+  font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase; transition: gap 0.4s;
+}
+.about-link::before {
+  content: ''; display: block; width: 36px; height: 1px; background: var(--gold); transition: width 0.4s;
+}
+.about-link:hover { gap: 32px; }
+.about-link:hover::before { width: 54px; }
+.about-visual-col {
+  position: relative; min-height: 500px; overflow: hidden;
+  background: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=900&auto=format&fit=crop&q=80') center/cover;
+}
+.about-visual-col::after {
+  content: ''; position: absolute; inset: 0; background: rgba(10,10,10,0.22);
+}
+.about-badge {
+  position: absolute; top: 48px; left: -20px; z-index: 2;
+  background: var(--gold); color: #fff;
+  padding: 20px 28px; text-align: center;
+}
+.about-badge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; font-weight: 300; color: #fff; display: block; line-height: 1;
+}
+.about-badge-txt {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-top: 4px; display: block;
+}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap {
+  background: var(--black); padding: 22px 0; overflow: hidden;
+  border-top: 1px solid rgba(184,146,42,0.15); border-bottom: 1px solid rgba(184,146,42,0.15);
+}
+.marquee-track {
+  display: flex; gap: 48px;
+  animation: marquee 24s linear infinite; white-space: nowrap;
+}
+.marquee-item {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-style: italic; font-weight: 300;
+  color: rgba(255,255,255,0.4); flex-shrink: 0;
+}
+.marquee-dot { color: var(--gold-light); margin-left: 8px; font-style: normal; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ─── FEATURED LISTINGS ─── */
+#featured { padding: 0; }
+.featured-header {
+  padding: 80px 60px 56px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  border-bottom: 1px solid rgba(10,10,10,0.08);
+}
+.view-all-link {
+  display: inline-flex; align-items: center; gap: 18px;
+  color: var(--gold); text-decoration: none;
+  font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase; transition: gap 0.4s;
+}
+.view-all-link::after {
+  content: ''; display: block; width: 32px; height: 1px; background: var(--gold); transition: width 0.4s;
+}
+.view-all-link:hover { gap: 26px; }
+.view-all-link:hover::after { width: 48px; }
+.listings-panels {
+  display: grid; grid-template-columns: 1fr 1fr;
+  grid-template-rows: 560px 560px;
+}
+.listing-panel {
+  position: relative; overflow: hidden; cursor: none;
+  border-right: 1px solid rgba(10,10,10,0.06);
+  border-bottom: 1px solid rgba(10,10,10,0.06);
+}
+.listing-panel:nth-child(2) { border-right: none; }
+.listing-panel:nth-child(3) { border-bottom: none; }
+.listing-panel:nth-child(4) { border-right: none; border-bottom: none; }
+.listing-inner {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94); will-change: transform;
+}
+.listing-panel:hover .listing-inner { transform: scale(1.05); }
+.listing-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.80) 0%, rgba(10,10,10,0.08) 55%, transparent 100%);
+  transition: background 0.5s;
+}
+.listing-panel:hover .listing-overlay {
+  background: linear-gradient(to top, rgba(10,10,10,0.65) 0%, rgba(10,10,10,0.04) 50%, transparent 100%);
+}
+.listing-price {
+  position: absolute; top: 36px; right: 40px; z-index: 5;
+  font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  opacity: 0; transform: translateY(-5px); transition: opacity 0.4s, transform 0.4s;
+}
+.listing-panel:hover .listing-price { opacity: 1; transform: translateY(0); }
+.listing-badge {
+  position: absolute; top: 36px; left: 40px; z-index: 5;
+  font-size: 8.5px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--black); background: var(--gold);
+  padding: 6px 14px;
+}
+.listing-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 44px 48px; z-index: 5;
+}
+.listing-tag {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 9px; display: block;
+  opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s;
+}
+.listing-panel:hover .listing-tag { opacity: 1; transform: translateY(0); }
+.listing-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 300; color: #fff;
+  line-height: 1.08; margin-bottom: 7px; letter-spacing: 0.02em;
+}
+.listing-location {
+  font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.45); margin-bottom: 20px;
+}
+.listing-view-btn {
+  display: inline-flex; align-items: center; gap: 18px;
+  color: rgba(255,255,255,0.7); text-decoration: none;
+  font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase;
+  transition: gap 0.4s, color 0.3s;
+}
+.listing-view-btn::before {
+  content: ''; display: block; width: 24px; height: 1px;
+  background: rgba(255,255,255,0.4); transition: width 0.4s, background 0.3s;
+}
+.listing-panel:hover .listing-view-btn { color: #fff; gap: 28px; }
+.listing-panel:hover .listing-view-btn::before { width: 40px; background: var(--gold-light); }
+
+/* ─── PROCESS ─── */
+#process {
+  padding: 0; display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid rgba(10,10,10,0.08);
+}
+.process-visual {
+  position: relative; min-height: 560px; overflow: hidden;
+  background: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900&auto=format&fit=crop&q=80') center/cover;
+  border-right: 1px solid rgba(10,10,10,0.08);
+}
+.process-visual::after {
+  content: ''; position: absolute; inset: 0; background: rgba(184,146,42,0.18);
+}
+.process-content { padding: 100px 80px; }
+.steps { margin-top: 48px; }
+.step {
+  display: flex; gap: 32px; padding: 32px 0;
+  border-bottom: 1px solid rgba(10,10,10,0.08);
+  opacity: 0; transform: translateX(20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+.step.visible { opacity: 1; transform: translateX(0); }
+.step:first-child { padding-top: 0; }
+.step:last-child { border-bottom: none; }
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 300; color: rgba(184,146,42,0.15);
+  line-height: 1; min-width: 52px; transition: color 0.3s;
+}
+.step:hover .step-num { color: var(--gold); }
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink);
+  margin-bottom: 10px; letter-spacing: 0.01em;
+}
+.step-body {
+  font-size: 13px; line-height: 1.8; color: var(--muted); font-weight: 300;
+}
+
+/* ─── SERVICES ─── */
+#services { background: var(--off-white); padding: 0; }
+.services-header {
+  padding: 80px 60px 56px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  border-bottom: 1px solid rgba(10,10,10,0.08);
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid rgba(10,10,10,0.08);
+}
+.service-item {
+  padding: 60px 52px; border-right: 1px solid rgba(10,10,10,0.08);
+  border-bottom: 1px solid rgba(10,10,10,0.08);
+  position: relative; overflow: hidden; transition: background 0.3s; cursor: none;
+}
+.service-item:hover { background: rgba(184,146,42,0.04); }
+.service-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px; font-weight: 300; color: var(--muted);
+  letter-spacing: 3px; margin-bottom: 32px; display: block;
+}
+.service-glyph {
+  font-size: 22px; color: var(--muted); opacity: 0.4;
+  margin-bottom: 20px; display: block; transition: color 0.3s, opacity 0.3s;
+}
+.service-item:hover .service-glyph { color: var(--gold); opacity: 0.7; }
+.service-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 300; color: var(--ink);
+  margin-bottom: 16px; letter-spacing: 0.02em;
+}
+.service-desc {
+  font-size: 13px; line-height: 1.85; color: var(--muted); font-weight: 300; margin-bottom: 32px;
+}
+.service-arrow {
+  font-size: 18px; color: var(--muted); transition: color 0.3s, transform 0.3s; display: block;
+}
+.service-item:hover .service-arrow { color: var(--gold); transform: translate(4px, -4px); }
+.service-line {
+  position: absolute; bottom: 0; left: 0; height: 2px; background: var(--gold);
+  width: 0; transition: width 0.5s ease;
+}
+.service-item:hover .service-line { width: 100%; }
+
+/* ─── TESTIMONIAL ─── */
+#testimonial {
+  background: var(--black); padding: 120px 60px; text-align: center;
+  position: relative; overflow: hidden;
+}
+#testimonial::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(184,146,42,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px; font-weight: 300; color: rgba(184,146,42,0.12);
+  line-height: 0.5; margin-bottom: 40px; display: block;
+}
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 3vw, 40px); font-weight: 300; font-style: italic;
+  color: #fff; max-width: 820px; margin: 0 auto 36px;
+  line-height: 1.45; letter-spacing: 0.01em;
+}
+.quote-author {
+  font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light);
+}
+
+/* ─── CTA ─── */
+#cta {
+  background: var(--off-white); padding: 160px 60px;
+  text-align: center; position: relative; overflow: hidden;
+}
+#cta::before {
+  content: 'WALTON'; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(80px, 12vw, 180px); font-weight: 300;
+  color: rgba(184,146,42,0.05); letter-spacing: 0.15em;
+  white-space: nowrap; pointer-events: none; line-height: 1;
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-eyebrow-dark { color: var(--gold); }
+.cta-eyebrow-dark::before { background: var(--gold); }
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 5.5vw, 78px); font-weight: 300;
+  color: var(--ink); line-height: 1.05; margin-top: 14px; margin-bottom: 26px;
+}
+.cta-title em { font-style: italic; color: var(--gold); }
+.cta-desc { font-size: 15px; color: var(--muted); line-height: 1.9; font-weight: 300; max-width: 500px; margin: 0 auto 52px; }
+.cta-form {
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 560px; margin: 0 auto; border: 1px solid rgba(184,146,42,0.2);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; background: transparent;
+  border: none; border-bottom: 1px solid rgba(10,10,10,0.08); border-right: 1px solid rgba(10,10,10,0.08);
+  padding: 18px 24px;
+  font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 300;
+  color: var(--ink); outline: none; appearance: none;
+}
+.form-input:last-child { border-right: none; }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+.form-input:focus, .form-select:focus, .form-textarea:focus { background: rgba(184,146,42,0.03); }
+.form-textarea { resize: vertical; min-height: 100px; border-right: none; border-bottom: none; }
+.form-select { border-right: none; }
+.btn-form {
+  background: var(--gold); color: #fff; border: none;
+  padding: 20px 40px; font-family: 'Jost', sans-serif;
+  font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase;
+  font-weight: 400; cursor: none; transition: background 0.35s; align-self: stretch;
+}
+.btn-form:hover { background: var(--gold-dark); }
+.cta-contact-row {
+  display: flex; justify-content: center; gap: 60px;
+  margin-top: 60px; padding-top: 48px; border-top: 1px solid rgba(184,146,42,0.12);
+}
+.cta-contact-label { font-size: 8.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+.cta-contact-val { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--ink); }
+
+/* ─── FOOTER ─── */
+footer { background: var(--black); padding: 80px 60px 36px; border-top: 1px solid rgba(184,146,42,0.18); }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 56px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.footer-brand-name { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; color: rgba(255,255,255,0.8); margin-bottom: 3px; }
+.footer-brand-sub { font-size: 8.5px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; opacity: 0.8; }
+.footer-brand-desc { font-size: 13px; color: rgba(255,255,255,0.3); line-height: 1.85; max-width: 250px; font-weight: 300; }
+.footer-socials { display: flex; gap: 8px; margin-top: 22px; }
+.social-btn {
+  width: 34px; height: 34px; border: 1px solid rgba(184,146,42,0.3);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.3); text-decoration: none; font-size: 12px;
+  transition: all 0.3s; cursor: none;
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(184,146,42,0.08); }
+.footer-col h4 { font-size: 8.5px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.22); margin-bottom: 20px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a { color: rgba(255,255,255,0.38); text-decoration: none; font-size: 13px; font-weight: 300; transition: color 0.3s; }
+.footer-col a:hover { color: var(--gold-light); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.18); font-weight: 300; }
+.footer-legal { display: flex; gap: 24px; }
+.footer-legal a { font-size: 12px; color: rgba(255,255,255,0.18); text-decoration: none; transition: color 0.3s; }
+.footer-legal a:hover { color: rgba(255,255,255,0.5); }
+
+/* ─── REVEAL ─── */
+.reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.22s; }
+.reveal-delay-3 { transition-delay: 0.34s; }
+.reveal-delay-4 { transition-delay: 0.46s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav, nav.dark-nav { padding: 18px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 80px 24px; }
+  #hero { height: 90vh; }
+  .hero-panels { flex-direction: column; }
+  .hero-panel-info { padding: 28px; }
+  .panel-prop-name { font-size: 22px; }
+  .hero-main-title { font-size: 48px; white-space: normal; text-align: center; }
+  .scroll-indicator { left: 24px; }
+  #stats { grid-template-columns: repeat(2, 1fr); }
+  .stat-item { border-bottom: 1px solid rgba(255,255,255,0.05); }
+  #about { grid-template-columns: 1fr; }
+  .about-text-col { padding: 80px 24px; border-right: none; border-bottom: 1px solid rgba(184,146,42,0.08); }
+  .about-visual-col { min-height: 300px; }
+  .about-badge { display: none; }
+  .featured-header { padding: 60px 24px 40px; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .listings-panels { grid-template-columns: 1fr; grid-template-rows: repeat(4, 480px); }
+  .listing-content { padding: 28px; }
+  .listing-name { font-size: 28px; }
+  #process { grid-template-columns: 1fr; }
+  .process-visual { min-height: 280px; border-right: none; border-bottom: 1px solid rgba(10,10,10,0.08); }
+  .process-content { padding: 60px 24px; }
+  .services-header { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .cta-contact-row { flex-direction: column; gap: 28px; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+}
+@media (max-width: 580px) {
+  .hero-main-title { font-size: 38px; }
+  .footer-top { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">Close ✕</button>
+  <a href="#hero" onclick="toggleMenu()">Home</a>
+  <a href="#statement" onclick="toggleMenu()">About</a>
+  <a href="#featured" onclick="toggleMenu()">Properties</a>
+  <a href="#process" onclick="toggleMenu()">How It Works</a>
+  <a href="#cta" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- Nav -->
+<nav id="navbar" class="dark-nav">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-text">Walton Properties</span>
+    <span class="nav-logo-sub">Premium Real Estate · Abuja</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#statement">About</a></li>
+    <li><a href="#featured">Properties</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#cta" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-panels">
+    <!-- Panel 1 -->
+    <div class="hero-panel">
+      <div class="hero-panel-bg" style="background:url('https://images.unsplash.com/photo-1600607687939-ce8a6d349ea5?w=900&auto=format&fit=crop&q=80') center/cover;"></div>
+      <div class="hero-panel-info">
+        <span class="panel-prop-tag">For Sale · Maitama</span>
+        <div class="panel-prop-name">The Maitama<br>Villa</div>
+        <a href="#featured" class="panel-view-link">View</a>
+      </div>
+    </div>
+
+    <div class="hero-divider" style="left:33.33%"></div>
+
+    <!-- Panel 2 -->
+    <div class="hero-panel">
+      <div class="hero-panel-bg" style="background:url('https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=900&auto=format&fit=crop&q=80') center/cover;"></div>
+      <div class="hero-panel-info">
+        <span class="panel-prop-tag">New Listing · Asokoro</span>
+        <div class="panel-prop-name">Asokoro Grand<br>Mansion</div>
+        <a href="#featured" class="panel-view-link">View</a>
+      </div>
+    </div>
+
+    <div class="hero-divider" style="left:66.66%"></div>
+
+    <!-- Panel 3 -->
+    <div class="hero-panel">
+      <div class="hero-panel-bg" style="background:url('https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=900&auto=format&fit=crop&q=80') center/cover;"></div>
+      <div class="hero-panel-info">
+        <span class="panel-prop-tag">Premium · Wuse II</span>
+        <div class="panel-prop-name">Wuse II Luxury<br>Terrace</div>
+        <a href="#featured" class="panel-view-link">View</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centre title -->
+  <div class="hero-center-text">
+    <div class="hero-eyebrow">Premium Real Estate · Abuja, Nigeria</div>
+    <div class="hero-main-title">Walton <em>Properties</em></div>
+    <div class="hero-sub-tag">Abuja's Most Prestigious Addresses</div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- Statement -->
+<section id="statement" class="reveal">
+  <p class="statement-body">Walton Properties has established a new standard of excellence in Abuja's real estate market — curating exceptional residential and commercial properties across the capital's most prestigious addresses for clients who demand nothing less than the finest.</p>
+  <a href="#about" class="statement-link">Our Story</a>
+</section>
+
+<!-- Stats -->
+<div id="stats">
+  <div class="stat-item reveal">
+    <span class="stat-num">420+</span>
+    <span class="stat-label">Properties Sold</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <span class="stat-num">12</span>
+    <span class="stat-label">Years of Excellence</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <span class="stat-num">99%</span>
+    <span class="stat-label">Client Satisfaction</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <span class="stat-num">₦65B+</span>
+    <span class="stat-label">Property Portfolio</span>
+  </div>
+</div>
+
+<!-- About -->
+<div id="about">
+  <div class="about-text-col">
+    <div class="section-eyebrow reveal">About Walton Properties</div>
+    <h2 class="section-h2 reveal reveal-delay-1">Abuja's Most <em>Trusted</em><br>Real Estate Partner</h2>
+    <p class="about-body reveal reveal-delay-2">Walton Properties has built a sterling reputation at the heart of Nigeria's capital. We specialise in premium residential and commercial properties across Abuja's most coveted districts — Maitama, Asokoro, Wuse II, Gwarinpa, and beyond — delivering homes that match the lifestyle our clients deserve.</p>
+    <p class="about-body reveal reveal-delay-3">Our expert team combines deep local knowledge with world-class service, guiding you through every step of your property journey with transparency, integrity, and unmatched professionalism.</p>
+    <a href="#cta" class="about-link reveal reveal-delay-4">Speak to an Advisor</a>
+  </div>
+  <div class="about-visual-col">
+    <div class="about-badge">
+      <span class="about-badge-num">#1</span>
+      <span class="about-badge-txt">In Abuja</span>
+    </div>
+  </div>
+</div>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Maitama<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Asokoro<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Wuse II<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Gwarinpa<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Jabi<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Garki<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Katampe<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Life Camp<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Maitama<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Asokoro<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Wuse II<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Gwarinpa<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Jabi<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Garki<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Katampe<span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Life Camp<span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- Featured Listings -->
+<section id="featured">
+  <div class="featured-header">
+    <div>
+      <div class="section-eyebrow reveal">Featured Listings</div>
+      <h2 class="section-h2 reveal reveal-delay-1">Exceptional Properties<br><em>Carefully Selected</em></h2>
+    </div>
+    <a href="#" class="view-all-link reveal reveal-delay-2">View All Properties</a>
+  </div>
+  <div class="listings-panels">
+    <!-- Listing 1 -->
+    <div class="listing-panel">
+      <div class="listing-inner" style="background:url('https://images.unsplash.com/photo-1600607687939-ce8a6d349ea5?w=800&auto=format&fit=crop&q=80') center/cover;"></div>
+      <div class="listing-overlay"></div>
+      <div class="listing-badge">For Sale</div>
+      <div class="listing-price">₦385M</div>
+      <div class="listing-content">
+        <span class="listing-tag">Premium Villa · Maitama District</span>
+        <div class="listing-name">The Maitama Villa</div>
+        <div class="listing-location">Maitama · 5 Beds · 4 Baths · 650 m²</div>
+        <a href="#" class="listing-view-btn">View Property</a>
+      </div>
+    </div>
+
+    <!-- Listing 2 -->
+    <div class="listing-panel">
+      <div class="listing-inner" style="background:url('https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&auto=format&fit=crop&q=80') center/cover;"></div>
+      <div class="listing-overlay"></div>
+      <div class="listing-badge">New Listing</div>
+      <div class="listing-price">₦520M</div>
+      <div class="listing-content">
+        <span class="listing-tag">Grand Mansion · Asokoro Extension</span>
+        <div class="listing-name">Asokoro Grand Mansion</div>
+        <div class="listing-location">Asokoro · 6 Beds · 6 Baths · 900 m²</div>
+        <a href="#" class="listing-view-btn">View Property</a>
+      </div>
+    </div>
+
+    <!-- Listing 3 -->
+    <div class="listing-panel">
+      <div class="listing-inner" style="background:url('https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=800&auto=format&fit=crop&q=80') center/cover;"></div>
+      <div class="listing-overlay"></div>
+      <div class="listing-badge">Premium</div>
+      <div class="listing-price">₦210M</div>
+      <div class="listing-content">
+        <span class="listing-tag">Luxury Terrace · Wuse Zone II</span>
+        <div class="listing-name">Wuse II Luxury Terrace</div>
+        <div class="listing-location">Wuse II · 4 Beds · 3 Baths · 420 m²</div>
+        <a href="#" class="listing-view-btn">View Property</a>
+      </div>
+    </div>
+
+    <!-- Listing 4 -->
+    <div class="listing-panel">
+      <div class="listing-inner" style="background:url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop&q=80') center/cover;"></div>
+      <div class="listing-overlay"></div>
+      <div class="listing-badge">For Sale</div>
+      <div class="listing-price">₦340M</div>
+      <div class="listing-content">
+        <span class="listing-tag">Modern Estate · Gwarinpa</span>
+        <div class="listing-name">Gwarinpa Executive Estate</div>
+        <div class="listing-location">Gwarinpa · 5 Beds · 4 Baths · 600 m²</div>
+        <a href="#" class="listing-view-btn">View Property</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<div id="process">
+  <div class="process-visual"></div>
+  <div class="process-content">
+    <div class="section-eyebrow reveal">Our Process</div>
+    <h2 class="section-h2 reveal reveal-delay-1">Your Home,<br><em>Our Mission</em></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">Initial Consultation</div>
+          <p class="step-body">We begin with a detailed conversation to understand your requirements, lifestyle, and budget — ensuring every recommendation is a perfect fit from the very start.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">Curated Property Selection</div>
+          <p class="step-body">Our experts handpick properties from our exclusive Abuja portfolio that align precisely with your vision, presenting only those that truly match your standard.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Private Viewings</div>
+          <p class="step-body">Experience each property through exclusive private viewings, guided by our knowledgeable agents at your convenience and in complete discretion.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-title">Seamless Transaction</div>
+          <p class="step-body">We manage every legal and financial detail end-to-end, ensuring a smooth, transparent, and fully secure property acquisition in Abuja.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Services -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-eyebrow reveal">What We Offer</div>
+      <h2 class="section-h2 reveal reveal-delay-1">A Complete Real Estate<br><em>Experience</em></h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-item reveal">
+      <span class="service-num">01</span>
+      <span class="service-glyph">◇</span>
+      <div class="service-title">Property Sales</div>
+      <p class="service-desc">From pricing strategy and marketing to negotiations and documentation — we ensure maximum value for sellers and total transparency for buyers across Abuja.</p>
+      <span class="service-arrow">↗</span>
+      <div class="service-line"></div>
+    </div>
+    <div class="service-item reveal reveal-delay-1">
+      <span class="service-num">02</span>
+      <span class="service-glyph">□</span>
+      <div class="service-title">Rental Management</div>
+      <p class="service-desc">Tenant screening, lease management, maintenance coordination and compliance — we manage your Abuja investment so you can focus on living and growing.</p>
+      <span class="service-arrow">↗</span>
+      <div class="service-line"></div>
+    </div>
+    <div class="service-item reveal reveal-delay-2">
+      <span class="service-num">03</span>
+      <span class="service-glyph">△</span>
+      <div class="service-title">Investment Advisory</div>
+      <p class="service-desc">Data-driven insights on Abuja's evolving real estate landscape, helping you identify high-yield opportunities in the capital before the market moves.</p>
+      <span class="service-arrow">↗</span>
+      <div class="service-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial -->
+<section id="testimonial">
+  <span class="quote-mark">"</span>
+  <blockquote class="quote-text reveal">
+    Walton Properties found us our dream home in Maitama within three weeks. Their knowledge of the Abuja market is unmatched, and their professionalism is truly world-class.
+  </blockquote>
+  <p class="quote-author reveal reveal-delay-1">— Engr. &amp; Mrs. Bello, Maitama Homeowners</p>
+</section>
+
+<!-- CTA / Contact -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="section-eyebrow cta-eyebrow-dark reveal">Get in Touch</div>
+    <h2 class="cta-title reveal reveal-delay-1">Ready to Find<br>Your <em>Dream Home?</em></h2>
+    <p class="cta-desc reveal reveal-delay-2">Our dedicated advisors are available to help you navigate Abuja's finest residential and commercial properties. Leave your details and we'll be in touch within 24 hours.</p>
+    <div class="cta-form reveal reveal-delay-3">
+      <div class="form-row">
+        <input type="text" class="form-input" placeholder="Full Name">
+        <input type="tel" class="form-input" placeholder="Phone Number">
+      </div>
+      <input type="email" class="form-input" style="border-right:none;" placeholder="Email Address">
+      <select class="form-select">
+        <option value="" disabled selected>Property Interest</option>
+        <option>Buy a Property</option>
+        <option>Rent a Property</option>
+        <option>List My Property</option>
+        <option>Property Investment</option>
+      </select>
+      <textarea class="form-textarea" placeholder="Tell us more about what you're looking for..."></textarea>
+      <button class="btn-form">Send Enquiry</button>
+    </div>
+    <div class="cta-contact-row reveal reveal-delay-4">
+      <div>
+        <div class="cta-contact-label">Call Us</div>
+        <div class="cta-contact-val">+234 802 000 0000</div>
+      </div>
+      <div>
+        <div class="cta-contact-label">Email</div>
+        <div class="cta-contact-val">hello@waltonproperties.ng</div>
+      </div>
+      <div>
+        <div class="cta-contact-label">Head Office</div>
+        <div class="cta-contact-val">Maitama, Abuja</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Walton Properties</div>
+      <div class="footer-brand-sub">Premium Real Estate · Abuja</div>
+      <p class="footer-brand-desc">Abuja's premier real estate company, curating exceptional properties across the capital's most prestigious addresses with passion and precision.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Properties</h4>
+      <ul>
+        <li><a href="#">For Sale</a></li>
+        <li><a href="#">For Rent</a></li>
+        <li><a href="#">New Developments</a></li>
+        <li><a href="#">Off-Plan</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#statement">About Us</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#cta">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Locations</h4>
+      <ul>
+        <li><a href="#">Maitama</a></li>
+        <li><a href="#">Asokoro</a></li>
+        <li><a href="#">Wuse II</a></li>
+        <li><a href="#">Gwarinpa</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Walton Properties. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+});
+(function animRing() {
+  rx += (mx - rx) * 0.1; ry += (my - ry) * 0.1;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+const interactables = document.querySelectorAll('a, button, .listing-panel, .hero-panel, .service-item, .step');
+interactables.forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('expanded'); ring.classList.add('expanded'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('expanded'); ring.classList.remove('expanded'); });
+});
+
+// ─── NAVBAR ───
+const nav = document.getElementById('navbar');
+const hero = document.getElementById('hero');
+window.addEventListener('scroll', () => {
+  const heroBottom = hero.offsetHeight - 60;
+  if (window.scrollY > heroBottom) {
+    nav.classList.remove('dark-nav'); nav.classList.add('scrolled');
+    cursor.classList.remove('light'); ring.classList.remove('light');
+  } else {
+    nav.classList.add('dark-nav'); nav.classList.remove('scrolled');
+    cursor.classList.add('light'); ring.classList.add('light');
+  }
+});
+cursor.classList.add('light'); ring.classList.add('light');
+
+// ─── MOBILE MENU ───
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+// ─── REVEAL ───
+const revealEls = document.querySelectorAll('.reveal, .step');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+revealEls.forEach(el => io.observe(el));
+
+// ─── SMOOTH SCROLL ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); document.getElementById('mobileMenu').classList.remove('open'); }
+  });
+});
+
+// ─── HERO PARALLAX ───
+window.addEventListener('scroll', () => {
+  const y = window.scrollY * 0.22;
+  document.querySelectorAll('.hero-panel-bg').forEach(bg => { bg.style.transform = `translateY(${y}px)`; });
+}, { passive: true });
+</script>
+</body>
+</html>
